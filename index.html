@@ -1,0 +1,1368 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>केन्द्रीय विद्यालय संगठन - KVS Shrawasti Library System</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts: Mukta (Hindi Devanagari), Inter & Montserrat -->
+    <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@600;700;800&family=Inter:wght@300;400;500;600;700;800&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- HTML5-QRCode Library for Camera Scanning -->
+    <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0F172A;
+        }
+        .font-devanagari {
+            font-family: 'Mukta', sans-serif;
+        }
+        .font-heading {
+            font-family: 'Montserrat', sans-serif;
+        }
+        .kvs-burgundy {
+            background-color: #800000;
+        }
+        .text-kvs-burgundy {
+            color: #800000;
+        }
+        .border-kvs-burgundy {
+            border-color: #800000;
+        }
+        .kvs-gold-bg {
+            background-color: #D4AF37;
+        }
+        .text-kvs-gold {
+            color: #D4AF37;
+        }
+        
+        /* Library Ambient Background Pattern */
+        .library-bg {
+            background-color: #110808;
+            background-image: radial-gradient(#2d1010 1px, transparent 1px), radial-gradient(#1e0a0a 1px, #110808 1px);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #F1F5F9;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 4px;
+        }
+
+        @media print {
+            .no-print { display: none !important; }
+            .print-only { display: block !important; }
+            body { background: white !important; color: black !important; }
+            .print-card { border: 1px solid #ccc !important; box-shadow: none !important; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col text-slate-800 bg-slate-100">
+
+    <!-- LANDING & LOGIN DASHBOARD VIEW (Visible when not logged in) -->
+    <div id="landingPage" class="fixed inset-0 z-50 flex flex-col library-bg overflow-y-auto custom-scrollbar">
+        
+        <!-- Header Branding Bar -->
+        <header class="w-full bg-[#500000]/90 border-b-4 border-[#D4AF37] shadow-2xl py-4 px-6 text-center backdrop-blur-md">
+            <div class="max-w-5xl mx-auto flex flex-col items-center justify-center space-y-1">
+                <!-- Study-Dedicated Custom SVG Emblem -->
+                <div class="w-20 h-20 bg-white rounded-full p-1 shadow-xl border-2 border-[#D4AF37] mb-1">
+                    <svg viewBox="0 0 100 100" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="50" cy="50" r="48" fill="#800000" stroke="#D4AF37" stroke-width="3" />
+                        <circle cx="50" cy="50" r="42" fill="none" stroke="#D4AF37" stroke-width="0.8" stroke-dasharray="2,2" />
+                        <path d="M47 46 L53 46 L51.5 64 L48.5 64 Z" fill="#D4AF37" />
+                        <path d="M50 26 C55 33, 56 40, 50 44 C44 40, 45 33, 50 26 Z" fill="#FF9933" />
+                        <path d="M50 31 C52.5 35, 53 39, 50 42 C47 39, 47.5 35, 50 31 Z" fill="#FFF3B0" />
+                        <polygon points="50,13 72,21 50,28 28,21" fill="#D4AF37" />
+                        <path d="M36 23.5 L36 29 C36 32, 64 32, 64 29 L64 23.5" fill="#B8860B" />
+                        <line x1="70" y1="21" x2="70" y2="31" stroke="#FFF3B0" stroke-width="1.5" />
+                        <circle cx="70" cy="32" r="1.5" fill="#FFF3B0" />
+                        <path d="M22 66 Q36 61 50 67 L50 81 Q36 75 22 79 Z" fill="#FFFFFF" stroke="#D4AF37" stroke-width="1.5" />
+                        <path d="M78 66 Q64 61 50 67 L50 81 Q64 75 78 79 Z" fill="#F8FAFC" stroke="#D4AF37" stroke-width="1.5" />
+                        <line x1="27" y1="70" x2="45" y2="71.5" stroke="#800000" stroke-width="1.2" stroke-linecap="round" />
+                        <line x1="27" y1="74" x2="45" y2="75.5" stroke="#800000" stroke-width="1.2" stroke-linecap="round" />
+                        <line x1="55" y1="71.5" x2="73" y2="70" stroke="#800000" stroke-width="1.2" stroke-linecap="round" />
+                        <line x1="55" y1="75.5" x2="73" y2="74" stroke="#800000" stroke-width="1.2" stroke-linecap="round" />
+                    </svg>
+                </div>
+                
+                <!-- Devanagari Title -->
+                <h1 class="font-devanagari text-3xl sm:text-4xl font-extrabold text-[#D4AF37] tracking-wider leading-none drop-shadow-md">
+                    केन्द्रीय विद्यालय संगठन
+                </h1>
+                <p class="font-heading font-extrabold text-xs sm:text-sm text-amber-100 uppercase tracking-widest pt-1">
+                    KENDRIYA VIDYALAYA SHRAWASTI — LIBRARY PORTAL
+                </p>
+                <p class="text-[11px] text-amber-200/80 font-medium">Digital Knowledge & Automated Book Management System</p>
+            </div>
+        </header>
+
+        <!-- Main Landing Body -->
+        <div class="flex-1 max-w-5xl w-full mx-auto p-4 sm:p-6 flex flex-col justify-center items-center space-y-8 my-auto">
+            
+            <!-- Library Welcome Banner -->
+            <div class="text-center space-y-2 max-w-2xl">
+                <div class="inline-flex items-center gap-2 bg-amber-400/10 text-amber-300 text-xs px-4 py-1.5 rounded-full border border-amber-400/30 backdrop-blur-sm">
+                    <i class="fas fa-book-reader text-amber-400"></i> Pustakalaya Entry Dashboard
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-heading font-bold text-white">Select Your Login Portal</h2>
+                <p class="text-slate-300 text-xs sm:text-sm">Enter your library access details to browse catalogs, check active loans, or manage inventory slots.</p>
+            </div>
+
+            <!-- Dual Login Portal Cards -->
+            <div class="w-full grid grid-cols-1 md:grid-cols-2 gap-6 max-w-3xl">
+                
+                <!-- Student Portal Card -->
+                <div class="bg-slate-900/90 rounded-2xl p-6 border-2 border-amber-500/30 shadow-2xl backdrop-blur-md flex flex-col justify-between space-y-4 hover:border-amber-400 transition">
+                    <div>
+                        <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-amber-400/20 text-amber-400 flex items-center justify-center text-lg">
+                                    <i class="fas fa-user-graduate"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-heading font-bold text-white text-base">Student Portal</h3>
+                                    <p class="text-[11px] text-slate-400">Catalog & Loan Status Access</p>
+                                </div>
+                            </div>
+                            <span class="text-[10px] bg-amber-400/20 text-amber-300 px-2 py-0.5 rounded font-bold uppercase">Student</span>
+                        </div>
+
+                        <form onsubmit="handleStudentLogin(event)" class="space-y-3">
+                            <div>
+                                <label class="block text-[11px] font-bold text-amber-200 uppercase mb-1">Student Full Name</label>
+                                <input type="text" id="studentLoginName" required placeholder="e.g. Aarav Sharma" class="w-full px-3 py-2 bg-slate-800 border border-slate-700 rounded-xl text-xs text-white focus:ring-2 focus:ring-amber-400 focus:outline-none">
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-[11px] font-bold text-amber-200 uppercase mb-1">Class & Sec</label>
+                                    <select id="studentLoginClass" required class="w-full px-3 py-2 bg-slate-800 border border-slate-700 rounded-xl text-xs text-white focus:ring-2 focus:ring-amber-400 focus:outline-none cursor-pointer">
+                                        <option value="12-A">12-A</option>
+                                        <option value="12-B">12-B</option>
+                                        <option value="11-A">11-A</option>
+                                        <option value="11-B">11-B</option>
+                                        <option value="10-A">10-A</option>
+                                        <option value="10-B">10-B</option>
+                                        <option value="9-A">9-A</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-bold text-amber-200 uppercase mb-1">Roll No.</label>
+                                    <input type="number" id="studentLoginRoll" required placeholder="e.g. 12101" class="w-full px-3 py-2 bg-slate-800 border border-slate-700 rounded-xl text-xs text-white focus:ring-2 focus:ring-amber-400 focus:outline-none">
+                                </div>
+                            </div>
+
+                            <button type="submit" class="w-full mt-2 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-slate-950 font-extrabold text-xs py-2.5 rounded-xl shadow-lg transition flex items-center justify-center gap-2">
+                                <i class="fas fa-sign-in-alt"></i> Enter Student Dashboard
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Teacher / Librarian Portal Card -->
+                <div class="bg-slate-900/90 rounded-2xl p-6 border-2 border-red-500/30 shadow-2xl backdrop-blur-md flex flex-col justify-between space-y-4 hover:border-red-400 transition">
+                    <div>
+                        <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-red-500/20 text-red-400 flex items-center justify-center text-lg">
+                                    <i class="fas fa-user-shield"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-heading font-bold text-white text-base">Teacher / Staff Portal</h3>
+                                    <p class="text-[11px] text-slate-400">Full Edit & Circulation Rights</p>
+                                </div>
+                            </div>
+                            <span class="text-[10px] bg-red-500/20 text-red-300 px-2 py-0.5 rounded font-bold uppercase">Staff</span>
+                        </div>
+
+                        <form onsubmit="handleTeacherLogin(event)" class="space-y-3">
+                            <div>
+                                <label class="block text-[11px] font-bold text-red-200 uppercase mb-1">Teacher / Staff ID</label>
+                                <input type="text" id="teacherLoginId" required value="teacher" placeholder="Default: teacher" class="w-full px-3 py-2 bg-slate-800 border border-slate-700 rounded-xl text-xs text-white focus:ring-2 focus:ring-red-400 focus:outline-none">
+                            </div>
+
+                            <div>
+                                <label class="block text-[11px] font-bold text-red-200 uppercase mb-1">Password</label>
+                                <input type="password" id="teacherLoginPass" required value="cbse123" placeholder="Default: cbse123" class="w-full px-3 py-2 bg-slate-800 border border-slate-700 rounded-xl text-xs text-white focus:ring-2 focus:ring-red-400 focus:outline-none">
+                            </div>
+
+                            <button type="submit" class="w-full mt-2 bg-gradient-to-r from-red-700 to-red-800 hover:from-red-800 hover:to-red-900 text-white font-extrabold text-xs py-2.5 rounded-xl shadow-lg transition flex items-center justify-center gap-2">
+                                <i class="fas fa-key"></i> Authenticate Staff Access
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Strict Rule Highlights Banner on Landing Page -->
+            <div class="w-full max-w-3xl bg-slate-900/60 rounded-xl p-4 border border-slate-800 text-slate-300 text-xs flex flex-wrap items-center justify-around gap-3">
+                <span class="flex items-center gap-1.5"><i class="fas fa-book text-amber-400"></i> Max 1 Book Limit</span>
+                <span class="flex items-center gap-1.5"><i class="fas fa-clock text-amber-400"></i> 14 Days Loan Duration</span>
+                <span class="flex items-center gap-1.5"><i class="fas fa-pen-slash text-rose-400"></i> Zero Pen Marks</span>
+                <span class="flex items-center gap-1.5"><i class="fas fa-eraser text-blue-400"></i> Erase Pencil Marks</span>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- MAIN NAVIGATION HEADER -->
+    <header class="kvs-burgundy text-white shadow-lg sticky top-0 z-40 border-b-4 border-[#D4AF37] no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- Study-Dedicated Custom SVG Emblem & Header Title -->
+                <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('dashboard')">
+                    <div class="w-12 h-12 bg-white rounded-full p-0.5 flex items-center justify-center shadow-md">
+                        <svg viewBox="0 0 100 100" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="50" cy="50" r="48" fill="#800000" stroke="#D4AF37" stroke-width="3" />
+                            <circle cx="50" cy="50" r="42" fill="none" stroke="#D4AF37" stroke-width="0.8" stroke-dasharray="2,2" />
+                            <path d="M47 46 L53 46 L51.5 64 L48.5 64 Z" fill="#D4AF37" />
+                            <path d="M50 26 C55 33, 56 40, 50 44 C44 40, 45 33, 50 26 Z" fill="#FF9933" />
+                            <path d="M50 31 C52.5 35, 53 39, 50 42 C47 39, 47.5 35, 50 31 Z" fill="#FFF3B0" />
+                            <polygon points="50,13 72,21 50,28 28,21" fill="#D4AF37" />
+                            <path d="M36 23.5 L36 29 C36 32, 64 32, 64 29 L64 23.5" fill="#B8860B" />
+                            <line x1="70" y1="21" x2="70" y2="31" stroke="#FFF3B0" stroke-width="1.5" />
+                            <circle cx="70" cy="32" r="1.5" fill="#FFF3B0" />
+                            <path d="M22 66 Q36 61 50 67 L50 81 Q36 75 22 79 Z" fill="#FFFFFF" stroke="#D4AF37" stroke-width="1.5" />
+                            <path d="M78 66 Q64 61 50 67 L50 81 Q64 75 78 79 Z" fill="#F8FAFC" stroke="#D4AF37" stroke-width="1.5" />
+                            <line x1="27" y1="70" x2="45" y2="71.5" stroke="#800000" stroke-width="1.2" stroke-linecap="round" />
+                            <line x1="27" y1="74" x2="45" y2="75.5" stroke="#800000" stroke-width="1.2" stroke-linecap="round" />
+                            <line x1="55" y1="71.5" x2="73" y2="70" stroke="#800000" stroke-width="1.2" stroke-linecap="round" />
+                            <line x1="55" y1="75.5" x2="73" y2="74" stroke="#800000" stroke-width="1.2" stroke-linecap="round" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="font-devanagari text-xl sm:text-2xl font-bold text-[#D4AF37] leading-none">
+                            केन्द्रीय विद्यालय संगठन
+                        </h1>
+                        <p class="text-[11px] text-amber-100 font-semibold uppercase tracking-wider">
+                            KV Shrawasti Library Management System
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Academic Session & Authenticated User Info -->
+                <div class="flex items-center gap-3">
+                    <div class="hidden md:flex items-center bg-red-950/60 border border-amber-500/40 rounded-lg px-3 py-1.5">
+                        <i class="fas fa-calendar-alt text-amber-400 mr-2 text-xs"></i>
+                        <span class="text-xs text-amber-200 mr-2 font-semibold">Session:</span>
+                        <select id="sessionSelect" onchange="changeSession(this.value)" class="bg-transparent text-white text-xs font-bold focus:outline-none cursor-pointer">
+                            <option value="2025-26" class="text-slate-900">2025-26</option>
+                            <option value="2026-27" class="text-slate-900" selected>2026-27</option>
+                            <option value="2027-28" class="text-slate-900">2027-28</option>
+                        </select>
+                    </div>
+
+                    <div id="authStatusContainer" class="flex items-center gap-2">
+                        <!-- Populated dynamically via JS -->
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Navigation Tabs Bar -->
+        <nav class="bg-red-950 text-amber-100 text-xs sm:text-sm font-semibold border-t border-red-800/50">
+            <div class="max-w-7xl mx-auto px-4 flex overflow-x-auto space-x-1 sm:space-x-4 py-2 custom-scrollbar">
+                <button onclick="switchTab('dashboard')" id="nav-dashboard" class="nav-btn px-3 py-1.5 rounded-md hover:bg-red-900 transition flex items-center gap-2 whitespace-nowrap bg-red-900 text-white shadow-sm">
+                    <i class="fas fa-chart-line text-amber-400"></i> Dashboard
+                </button>
+                <button onclick="switchTab('catalog')" id="nav-catalog" class="nav-btn px-3 py-1.5 rounded-md hover:bg-red-900 transition flex items-center gap-2 whitespace-nowrap">
+                    <i class="fas fa-book text-amber-400"></i> Book Catalog & Search
+                </button>
+                <button onclick="switchTab('issue-return')" id="nav-issue-return" class="nav-btn px-3 py-1.5 rounded-md hover:bg-red-900 transition flex items-center gap-2 whitespace-nowrap">
+                    <i class="fas fa-exchange-alt text-amber-400"></i> Issue & Return
+                </button>
+                <button onclick="switchTab('rules')" id="nav-rules" class="nav-btn px-3 py-1.5 rounded-md hover:bg-red-900 transition flex items-center gap-2 whitespace-nowrap">
+                    <i class="fas fa-gavel text-amber-400"></i> Library Rules
+                </button>
+                <button onclick="switchTab('audit')" id="nav-audit" class="nav-btn px-3 py-1.5 rounded-md hover:bg-red-900 transition flex items-center gap-2 whitespace-nowrap">
+                    <i class="fas fa-file-invoice text-amber-400"></i> Audit Report
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Toast Container -->
+    <div id="toastContainer" class="fixed top-24 right-5 z-50 flex flex-col gap-2 max-w-md no-print"></div>
+
+    <!-- MAIN APPLICATION CONTAINER -->
+    <main class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8 space-y-8">
+
+        <!-- TAB 1: DASHBOARD VIEW -->
+        <section id="tab-dashboard" class="tab-content space-y-6">
+            
+            <div class="bg-gradient-to-r from-[#800000] via-red-900 to-[#800000] rounded-2xl p-6 text-white shadow-xl border-b-4 border-[#D4AF37] flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="space-y-2">
+                    <div class="inline-flex items-center gap-2 bg-amber-400/20 text-amber-300 text-xs px-3 py-1 rounded-full border border-amber-400/30">
+                        <i class="fas fa-graduation-cap"></i> CBSE Class 12 CS Board Project
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-heading font-extrabold text-amber-100">
+                        Pustakalaya Prabandhan Pranali
+                    </h2>
+                    <p class="text-slate-200 text-sm max-w-2xl leading-relaxed">
+                        Welcome to Kendriya Vidyalaya Shrawasti Library System. Browse available titles, check loan status, and access subject resources.
+                    </p>
+                </div>
+                <div id="quickIngestWidget" class="flex items-center gap-3 bg-white/10 p-4 rounded-xl backdrop-blur-sm border border-white/20">
+                    <i class="fas fa-barcode text-4xl text-amber-400"></i>
+                    <div>
+                        <div class="text-xs text-amber-200 uppercase font-semibold">Barcode Ingestion</div>
+                        <button onclick="openScanner('add')" class="mt-1 bg-amber-400 hover:bg-amber-500 text-slate-900 font-bold text-xs px-3 py-1.5 rounded-lg shadow transition flex items-center gap-1.5">
+                            <i class="fas fa-camera"></i> Scan Book
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Overview -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-center gap-4">
+                    <div class="p-3 bg-red-100 text-[#800000] rounded-xl text-xl">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs text-slate-500 font-bold uppercase tracking-wider">Total Books</p>
+                        <h3 id="statTotalBooks" class="text-2xl font-extrabold text-slate-800">0</h3>
+                    </div>
+                </div>
+
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-center gap-4">
+                    <div class="p-3 bg-amber-100 text-amber-700 rounded-xl text-xl">
+                        <i class="fas fa-hand-holding-heart"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs text-slate-500 font-bold uppercase tracking-wider">Issued Books</p>
+                        <h3 id="statIssuedBooks" class="text-2xl font-extrabold text-slate-800">0</h3>
+                    </div>
+                </div>
+
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-center gap-4">
+                    <div class="p-3 bg-emerald-100 text-emerald-700 rounded-xl text-xl">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs text-slate-500 font-bold uppercase tracking-wider">Available</p>
+                        <h3 id="statAvailableBooks" class="text-2xl font-extrabold text-slate-800">0</h3>
+                    </div>
+                </div>
+
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-center gap-4">
+                    <div class="p-3 bg-rose-100 text-rose-700 rounded-xl text-xl">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs text-slate-500 font-bold uppercase tracking-wider">Overdue</p>
+                        <h3 id="statOverdueBooks" class="text-2xl font-extrabold text-rose-600">0</h3>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rules Highlight -->
+            <div class="bg-white rounded-2xl shadow-md border border-amber-300 overflow-hidden">
+                <div class="bg-gradient-to-r from-[#800000] via-red-900 to-[#800000] px-6 py-4 text-white flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <div class="bg-amber-400 text-slate-900 p-2 rounded-lg font-bold">
+                            <i class="fas fa-gavel text-xl"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-xl font-bold font-heading text-amber-100">Library Rules & Code of Discipline</h2>
+                            <p class="text-xs text-amber-200">Mandatory Borrowing Rules - Kendriya Vidyalaya Shrawasti</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-6 grid grid-cols-1 md:grid-cols-3 gap-6 bg-slate-50/50">
+                    <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+                        <h3 class="font-bold text-sm mb-1 text-[#800000]">1. Single Book Limit</h3>
+                        <p class="text-xs text-slate-600">Strictly 1 book per student at a time.</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+                        <h3 class="font-bold text-sm mb-1 text-emerald-700">2. 14 Days Return Cycle</h3>
+                        <p class="text-xs text-slate-600">Return or renew within 2 weeks.</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+                        <h3 class="font-bold text-sm mb-1 text-amber-800">3. Care & Erasure</h3>
+                        <p class="text-xs text-slate-600">No pen marks; erase all pencil marks before returning.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Activity Table -->
+            <div class="bg-white rounded-2xl shadow-md border border-slate-200 p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="font-heading font-bold text-lg text-slate-800 flex items-center gap-2">
+                        <i class="fas fa-history text-amber-600"></i> Recent Issue Log
+                    </h3>
+                </div>
+                
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-sm">
+                        <thead class="bg-slate-100 text-slate-700 uppercase text-xs">
+                            <tr>
+                                <th class="p-3 rounded-l-lg">Book Title</th>
+                                <th class="p-3">Student Name</th>
+                                <th class="p-3">Class</th>
+                                <th class="p-3">Issue Date</th>
+                                <th class="p-3">Due Date</th>
+                                <th class="p-3 rounded-r-lg">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recentActivityTable" class="divide-y divide-slate-100 text-xs">
+                            <!-- Dynamic -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- TAB 2: CATALOG VIEW -->
+        <section id="tab-catalog" class="tab-content hidden space-y-6">
+            <div class="bg-white p-6 rounded-2xl shadow-md border border-slate-200 space-y-4">
+                <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+                    <div>
+                        <h2 class="text-2xl font-heading font-extrabold text-slate-800">Book Inventory & Slots</h2>
+                        <p class="text-xs text-slate-500">Search and filter library resources by category and title.</p>
+                    </div>
+                    
+                    <div id="addBookButtonContainer" class="hidden">
+                        <button onclick="openAddBookModal()" class="kvs-burgundy hover:bg-red-900 text-white font-bold text-xs px-4 py-2.5 rounded-xl shadow transition flex items-center gap-2">
+                            <i class="fas fa-plus"></i> Add New Book Entry
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+                    <div class="relative md:col-span-2">
+                        <i class="fas fa-search absolute left-3.5 top-3.5 text-slate-400"></i>
+                        <input type="text" id="catalogSearchInput" oninput="filterCatalog()" placeholder="Search by Title, Author, or Barcode..." class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs focus:ring-2 focus:ring-[#800000] focus:outline-none">
+                    </div>
+
+                    <div>
+                        <select id="subjectFilter" onchange="filterCatalog()" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs font-medium focus:outline-none cursor-pointer">
+                            <option value="ALL">All Subjects</option>
+                            <option value="Computer Science">Computer Science</option>
+                            <option value="Physics">Physics</option>
+                            <option value="Chemistry">Chemistry</option>
+                            <option value="Mathematics">Mathematics</option>
+                            <option value="Biology">Biology</option>
+                            <option value="Hindi & English">Hindi & English</option>
+                            <option value="General Reference">General Reference</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div id="catalogGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Dynamic cards -->
+            </div>
+        </section>
+
+        <!-- TAB 3: ISSUE & RETURN VIEW -->
+        <section id="tab-issue-return" class="tab-content hidden space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                
+                <!-- Issue Book Form (Staff Only) -->
+                <div id="issueFormPanel" class="lg:col-span-1 bg-white p-6 rounded-2xl shadow-md border border-slate-200 h-fit space-y-5">
+                    <div class="border-b border-slate-100 pb-3 flex items-center justify-between">
+                        <h3 class="font-heading font-extrabold text-lg text-slate-800 flex items-center gap-2">
+                            <i class="fas fa-hand-holding-heart text-[#800000]"></i> Issue Book Slot
+                        </h3>
+                        <button type="button" onclick="openScanner('issue')" class="bg-amber-100 hover:bg-amber-200 text-amber-800 text-xs font-bold px-2.5 py-1 rounded-lg flex items-center gap-1 transition">
+                            <i class="fas fa-camera"></i> Scan Barcode
+                        </button>
+                    </div>
+
+                    <form id="issueBookForm" onsubmit="handleIssueBook(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Book Barcode / Serial</label>
+                            <input type="text" id="issueBarcode" required placeholder="Scan or Enter Barcode (e.g. KVS101)" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-xs focus:ring-2 focus:ring-[#800000] focus:outline-none">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Student Name</label>
+                            <input type="text" id="issueStudentName" required placeholder="Full Student Name" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-xs focus:ring-2 focus:ring-[#800000] focus:outline-none">
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Class</label>
+                                <select id="issueStudentClass" required class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-xs focus:ring-2 focus:ring-[#800000] focus:outline-none">
+                                    <option value="12-A">12-A</option>
+                                    <option value="12-B">12-B</option>
+                                    <option value="11-A">11-A</option>
+                                    <option value="11-B">11-B</option>
+                                    <option value="10-A">10-A</option>
+                                    <option value="10-B">10-B</option>
+                                    <option value="9-A">9-A</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Roll No.</label>
+                                <input type="number" id="issueStudentRoll" required placeholder="Roll" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-xs focus:ring-2 focus:ring-[#800000] focus:outline-none">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Issue Date</label>
+                            <input type="date" id="issueDate" required class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-xs focus:outline-none">
+                        </div>
+
+                        <button type="submit" id="issueSubmitBtn" class="w-full kvs-burgundy hover:bg-red-900 text-white font-bold text-xs py-2.5 rounded-xl shadow transition flex items-center justify-center gap-2">
+                            <i class="fas fa-check-circle"></i> Confirm Book Issue
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Active Issued Books Ledger -->
+                <div id="issuedLedgerPanel" class="lg:col-span-2 bg-white p-6 rounded-2xl shadow-md border border-slate-200 space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
+                        <div>
+                            <h3 class="font-heading font-extrabold text-lg text-slate-800 flex items-center gap-2">
+                                <i class="fas fa-clipboard-list text-amber-600"></i> Active Issued Books Ledger
+                            </h3>
+                            <p class="text-xs text-slate-500">14-day return window enforced. Renew or return books below.</p>
+                        </div>
+                        <input type="text" id="issuedSearchInput" oninput="renderIssuedTable()" placeholder="Filter student or book..." class="px-3 py-1.5 bg-slate-50 border border-slate-300 rounded-lg text-xs focus:outline-none">
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs">
+                            <thead class="bg-slate-100 text-slate-700 uppercase">
+                                <tr>
+                                    <th class="p-3 rounded-l-lg">Book Details</th>
+                                    <th class="p-3">Student</th>
+                                    <th class="p-3">Issued / Due</th>
+                                    <th class="p-3">Status</th>
+                                    <th class="p-3 rounded-r-lg text-right" id="ledgerActionHeader">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="activeIssuedTable" class="divide-y divide-slate-100">
+                                <!-- Dynamic -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- TAB 4: LIBRARY RULES VIEW -->
+        <section id="tab-rules" class="tab-content hidden space-y-6">
+            <div class="bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden">
+                <div class="kvs-burgundy px-6 py-5 text-white border-b-4 border-[#D4AF37]">
+                    <h2 class="text-2xl font-heading font-extrabold text-amber-100">Kendriya Vidyalaya Shrawasti — Library Rules & Regulations</h2>
+                    <p class="text-xs text-amber-200 mt-1">Issued under the authority of the Vidyalaya Library Committee</p>
+                </div>
+
+                <div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="p-5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                        <div class="flex items-center gap-2 text-[#800000] font-bold text-base">
+                            <i class="fas fa-book"></i> 1. Borrowing Quota & Eligibility
+                        </div>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Every bonafide student from Class VI to XII is entitled to borrow strictly <strong>one (1) book</strong> at a time against their valid Vidyalaya Library Card. Reference books, encyclopedias, and current periodicals are strictly for in-library reading.
+                        </p>
+                    </div>
+
+                    <div class="p-5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                        <div class="flex items-center gap-2 text-emerald-700 font-bold text-base">
+                            <i class="fas fa-calendar-check"></i> 2. 14-Day Loan Period & Renewal
+                        </div>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Books are issued for a standard duration of <strong>14 calendar days</strong>. A student may renew the book once for an additional 14 days provided there is no pending reservation for the same title.
+                        </p>
+                    </div>
+
+                    <div class="p-5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                        <div class="flex items-center gap-2 text-rose-700 font-bold text-base">
+                            <i class="fas fa-pen-slash"></i> 3. Zero-Defacement & Book Care
+                        </div>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Writing with pen, highlighting, folding page corners (dog-earing), or tearing pages is strictly prohibited. Any light pencil markings must be cleanly erased before returning the book to the counter.
+                        </p>
+                    </div>
+
+                    <div class="p-5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                        <div class="flex items-center gap-2 text-amber-700 font-bold text-base">
+                            <i class="fas fa-volume-mute"></i> 4. Reading Room Discipline
+                        </div>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Strict silence must be maintained inside the Pustakalaya reading room. Personal bags and eatables are not permitted near the bookshelves.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 5: AUDIT REPORT VIEW -->
+        <section id="tab-audit" class="tab-content hidden space-y-6">
+            <div class="bg-white p-6 rounded-2xl shadow-md border border-slate-200 print-card space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b-2 border-[#800000] pb-4">
+                    <div>
+                        <h2 class="font-devanagari text-2xl font-extrabold text-[#800000]">केन्द्रीय विद्यालय श्रावस्ती — पुस्तकालय लेखा परीक्षा रिपोर्ट</h2>
+                        <p class="text-xs font-bold text-slate-600 uppercase tracking-wider">Annual Library Stock & Circulation Audit Report — Session <span id="auditSessionLabel">2026-27</span></p>
+                    </div>
+                    <button onclick="window.print()" class="no-print kvs-burgundy hover:bg-red-900 text-white font-bold text-xs px-4 py-2.5 rounded-xl shadow transition flex items-center gap-2 w-fit">
+                        <i class="fas fa-print"></i> Print Audit Report
+                    </button>
+                </div>
+
+                <!-- Summary Grid -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-center">
+                        <div class="text-xs text-slate-500 font-bold uppercase">Catalog Titles</div>
+                        <div id="auditTotalTitles" class="text-2xl font-extrabold text-slate-800 mt-1">0</div>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-center">
+                        <div class="text-xs text-slate-500 font-bold uppercase">Total Copies</div>
+                        <div id="auditTotalCopies" class="text-2xl font-extrabold text-[#800000] mt-1">0</div>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-center">
+                        <div class="text-xs text-slate-500 font-bold uppercase">Active Loans</div>
+                        <div id="auditActiveLoans" class="text-2xl font-extrabold text-amber-600 mt-1">0</div>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-center">
+                        <div class="text-xs text-slate-500 font-bold uppercase">Overdue Count</div>
+                        <div id="auditOverdueCount" class="text-2xl font-extrabold text-rose-600 mt-1">0</div>
+                    </div>
+                </div>
+
+                <!-- Subject-wise Breakdown Table -->
+                <div>
+                    <h3 class="font-heading font-bold text-sm text-slate-800 uppercase mb-3">Subject-Wise Stock Distribution</h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs border border-slate-200">
+                            <thead class="bg-slate-100 text-slate-700 uppercase">
+                                <tr>
+                                    <th class="p-3 border-b">Subject Category</th>
+                                    <th class="p-3 border-b">Titles Count</th>
+                                    <th class="p-3 border-b">Total Copies</th>
+                                    <th class="p-3 border-b">Issued</th>
+                                    <th class="p-3 border-b">Available</th>
+                                </tr>
+                            </thead>
+                            <tbody id="auditSubjectTable" class="divide-y divide-slate-200">
+                                <!-- Dynamic -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="pt-8 flex justify-between items-end text-xs text-slate-600">
+                    <div>
+                        <p>Generated on: <span id="auditDateStamp" class="font-semibold"></span></p>
+                        <p>System: KVS Shrawasti Digital Pustakalaya</p>
+                    </div>
+                    <div class="text-right">
+                        <div class="w-40 border-b border-slate-400 mb-1"></div>
+                        <p class="font-bold text-slate-800">Librarian / Principal Signature</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-900 text-slate-400 text-xs py-4 px-6 border-t border-slate-800 no-print">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+            <p class="font-devanagari text-amber-400 font-bold">केन्द्रीय विद्यालय संगठन — श्रावस्ती (उ.प्र.)</p>
+            <p>Digital Library Management System • CBSE Class 12 CS Project</p>
+        </div>
+    </footer>
+
+    <!-- ADD NEW BOOK MODAL (Staff Only) -->
+    <div id="addBookModal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border-t-4 border-[#800000] space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <h3 class="font-heading font-extrabold text-lg text-slate-800">Add New Book to Catalog</h3>
+                <button onclick="closeAddBookModal()" class="text-slate-400 hover:text-slate-700 text-lg"><i class="fas fa-times"></i></button>
+            </div>
+
+            <form onsubmit="handleAddBook(event)" class="space-y-3">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Barcode / Accession No.</label>
+                    <div class="flex gap-2">
+                        <input type="text" id="newBookBarcode" required placeholder="e.g. KVS109" class="flex-1 px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-xs focus:ring-2 focus:ring-[#800000] focus:outline-none">
+                        <button type="button" onclick="openScanner('add')" class="bg-amber-100 text-amber-800 px-3 py-2 rounded-lg text-xs font-bold hover:bg-amber-200">
+                            <i class="fas fa-camera"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Book Title</label>
+                    <input type="text" id="newBookTitle" required placeholder="e.g. Computer Science with Python - Class XII" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-xs focus:ring-2 focus:ring-[#800000] focus:outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Author / Publisher</label>
+                    <input type="text" id="newBookAuthor" required placeholder="e.g. Sumita Arora / NCERT" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-xs focus:ring-2 focus:ring-[#800000] focus:outline-none">
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Subject</label>
+                        <select id="newBookSubject" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-xs focus:outline-none">
+                            <option value="Computer Science">Computer Science</option>
+                            <option value="Physics">Physics</option>
+                            <option value="Chemistry">Chemistry</option>
+                            <option value="Mathematics">Mathematics</option>
+                            <option value="Biology">Biology</option>
+                            <option value="Hindi & English">Hindi & English</option>
+                            <option value="General Reference">General Reference</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Total Copies</label>
+                        <input type="number" id="newBookCopies" required min="1" value="5" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-xs focus:outline-none">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Shelf / Almirah Location</label>
+                    <input type="text" id="newBookShelf" required placeholder="e.g. Rack A-2" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-xs focus:outline-none">
+                </div>
+
+                <div class="pt-2 flex justify-end gap-2">
+                    <button type="button" onclick="closeAddBookModal()" class="px-4 py-2 rounded-lg text-xs font-bold text-slate-600 hover:bg-slate-100">Cancel</button>
+                    <button type="submit" class="kvs-burgundy hover:bg-red-900 text-white px-4 py-2 rounded-lg text-xs font-bold shadow">Save Book</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- BARCODE SCANNER MODAL -->
+    <div id="scannerModal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border-t-4 border-amber-500 space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <h3 class="font-heading font-extrabold text-base text-slate-800 flex items-center gap-2">
+                    <i class="fas fa-barcode text-amber-600"></i> Barcode Scanner
+                </h3>
+                <button onclick="closeScanner()" class="text-slate-400 hover:text-slate-700 text-lg"><i class="fas fa-times"></i></button>
+            </div>
+
+            <div id="reader" class="w-full rounded-xl overflow-hidden bg-slate-900 min-h-[220px] flex items-center justify-center text-slate-400 text-xs">
+                Initializing camera...
+            </div>
+
+            <div class="border-t border-slate-100 pt-3">
+                <p class="text-[11px] text-slate-500 mb-2">Or simulate a barcode scan instantly for testing:</p>
+                <div class="flex gap-2">
+                    <input type="text" id="manualScanInput" placeholder="Enter Barcode (e.g. KVS101)" class="flex-1 px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-xs">
+                    <button onclick="submitManualScan()" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs px-3 py-2 rounded-lg">Use Code</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- APPLICATION JAVASCRIPT LOGIC -->
+    <script>
+        // Default CBSE Library Inventory
+        const DEFAULT_BOOKS = [
+            { barcode: 'KVS101', title: 'Computer Science with Python (Class XII)', author: 'Sumita Arora', subject: 'Computer Science', copies: 8, shelf: 'Rack CS-1' },
+            { barcode: 'KVS102', title: 'NCERT Physics Part I & II (Class XII)', author: 'NCERT', subject: 'Physics', copies: 12, shelf: 'Rack PHY-2' },
+            { barcode: 'KVS103', title: 'Concepts of Physics Vol. 1 & 2', author: 'H.C. Verma', subject: 'Physics', copies: 6, shelf: 'Rack PHY-1' },
+            { barcode: 'KVS104', title: 'NCERT Chemistry Part I & II (Class XII)', author: 'NCERT', subject: 'Chemistry', copies: 10, shelf: 'Rack CHM-1' },
+            { barcode: 'KVS105', title: 'Senior Secondary School Mathematics XII', author: 'R.D. Sharma', subject: 'Mathematics', copies: 7, shelf: 'Rack MTH-3' },
+            { barcode: 'KVS106', title: 'NCERT Biology Textbook (Class XII)', author: 'NCERT', subject: 'Biology', copies: 9, shelf: 'Rack BIO-1' },
+            { barcode: 'KVS107', title: 'Flamingo & Vistas English Core XII', author: 'NCERT', subject: 'Hindi & English', copies: 15, shelf: 'Rack ENG-2' },
+            { barcode: 'KVS108', title: 'India Year Book & General Knowledge', author: 'Publications Division', subject: 'General Reference', copies: 4, shelf: 'Ref Desk-1' }
+        ];
+
+        // Default Sample Transactions
+        function getDefaultLoans() {
+            const today = new Date();
+            const fiveDaysAgo = new Date(today);
+            fiveDaysAgo.setDate(today.getDate() - 5);
+            const dueInNine = new Date(fiveDaysAgo);
+            dueInNine.setDate(fiveDaysAgo.getDate() + 14);
+
+            const twentyDaysAgo = new Date(today);
+            twentyDaysAgo.setDate(today.getDate() - 20);
+            const overdueDate = new Date(twentyDaysAgo);
+            overdueDate.setDate(twentyDaysAgo.getDate() + 14);
+
+            return [
+                {
+                    id: 'LN-1001',
+                    barcode: 'KVS101',
+                    bookTitle: 'Computer Science with Python (Class XII)',
+                    studentName: 'Aarav Sharma',
+                    studentClass: '12-A',
+                    studentRoll: '12101',
+                    issueDate: fiveDaysAgo.toISOString().split('T')[0],
+                    dueDate: dueInNine.toISOString().split('T')[0],
+                    status: 'Issued'
+                },
+                {
+                    id: 'LN-1002',
+                    barcode: 'KVS103',
+                    bookTitle: 'Concepts of Physics Vol. 1 & 2',
+                    studentName: 'Ananya Verma',
+                    studentClass: '12-B',
+                    studentRoll: '12208',
+                    issueDate: twentyDaysAgo.toISOString().split('T')[0],
+                    dueDate: overdueDate.toISOString().split('T')[0],
+                    status: 'Issued'
+                }
+            ];
+        }
+
+        // State Variables
+        let books = JSON.parse(localStorage.getItem('kvs_books')) || DEFAULT_BOOKS;
+        let loans = JSON.parse(localStorage.getItem('kvs_loans')) || getDefaultLoans();
+        let currentUser = JSON.parse(localStorage.getItem('kvs_user')) || null;
+        let currentSession = localStorage.getItem('kvs_session') || '2026-27';
+        let html5QrcodeScanner = null;
+        let scanTargetMode = 'issue';
+
+        function saveState() {
+            localStorage.setItem('kvs_books', JSON.stringify(books));
+            localStorage.setItem('kvs_loans', JSON.stringify(loans));
+            localStorage.setItem('kvs_user', JSON.stringify(currentUser));
+            localStorage.setItem('kvs_session', currentSession);
+        }
+
+        // Toast Notification System (replaces alert/confirm)
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            const colors = {
+                success: 'bg-emerald-900 border-emerald-500 text-emerald-100',
+                error: 'bg-rose-900 border-rose-500 text-rose-100',
+                info: 'bg-slate-900 border-amber-400 text-amber-100'
+            };
+            const icons = {
+                success: 'fa-check-circle text-emerald-400',
+                error: 'fa-exclamation-circle text-rose-400',
+                info: 'fa-info-circle text-amber-400'
+            };
+            toast.className = `flex items-center gap-3 px-4 py-3 rounded-xl border-l-4 shadow-xl text-xs font-semibold transition-all duration-300 ${colors[type] || colors.info}`;
+            toast.innerHTML = `<i class="fas ${icons[type] || icons.info} text-base"></i><span>${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-x-4');
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+
+        // Authentication Handlers
+        function handleStudentLogin(e) {
+            e.preventDefault();
+            const name = document.getElementById('studentLoginName').value.trim();
+            const studentClass = document.getElementById('studentLoginClass').value;
+            const roll = document.getElementById('studentLoginRoll').value.trim();
+            currentUser = { role: 'student', name, studentClass, roll };
+            saveState();
+            applyAuthUI();
+            showToast(`Welcome, ${name} (${studentClass})!`, 'success');
+        }
+
+        function handleTeacherLogin(e) {
+            e.preventDefault();
+            const id = document.getElementById('teacherLoginId').value.trim();
+            const pass = document.getElementById('teacherLoginPass').value.trim();
+            if (id === 'teacher' && pass === 'cbse123') {
+                currentUser = { role: 'staff', name: 'Librarian / Staff' };
+                saveState();
+                applyAuthUI();
+                showToast('Authenticated as Library Staff.', 'success');
+            } else {
+                showToast('Invalid credentials. Use ID: teacher, Pass: cbse123', 'error');
+            }
+        }
+
+        function logoutUser() {
+            currentUser = null;
+            localStorage.removeItem('kvs_user');
+            applyAuthUI();
+            showToast('Logged out successfully.', 'info');
+        }
+
+        function applyAuthUI() {
+            const landing = document.getElementById('landingPage');
+            const authStatus = document.getElementById('authStatusContainer');
+            const quickIngest = document.getElementById('quickIngestWidget');
+            const addBookBtnContainer = document.getElementById('addBookButtonContainer');
+            const issueFormPanel = document.getElementById('issueFormPanel');
+            const issuedLedgerPanel = document.getElementById('issuedLedgerPanel');
+            const ledgerActionHeader = document.getElementById('ledgerActionHeader');
+
+            if (!currentUser) {
+                landing.classList.remove('hidden');
+                return;
+            }
+
+            landing.classList.add('hidden');
+            const isStaff = currentUser.role === 'staff';
+
+            authStatus.innerHTML = `
+                <div class="bg-red-950/80 border border-amber-400/40 px-3 py-1.5 rounded-lg text-xs flex items-center gap-2">
+                    <i class="fas ${isStaff ? 'fa-user-shield text-amber-400' : 'fa-user-graduate text-amber-300'}"></i>
+                    <span class="font-bold text-white hidden sm:inline">${currentUser.name}</span>
+                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-400 text-slate-950 font-extrabold uppercase">${currentUser.role}</span>
+                </div>
+                <button onclick="logoutUser()" class="bg-slate-900 hover:bg-slate-800 text-amber-200 border border-slate-700 px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5">
+                    <i class="fas fa-sign-out-alt"></i> <span class="hidden sm:inline">Logout</span>
+                </button>
+            `;
+
+            if (isStaff) {
+                quickIngest.classList.remove('hidden');
+                addBookBtnContainer.classList.remove('hidden');
+                issueFormPanel.classList.remove('hidden');
+                issuedLedgerPanel.classList.remove('lg:col-span-3');
+                issuedLedgerPanel.classList.add('lg:col-span-2');
+                ledgerActionHeader.classList.remove('hidden');
+            } else {
+                quickIngest.classList.add('hidden');
+                addBookBtnContainer.classList.add('hidden');
+                issueFormPanel.classList.add('hidden');
+                issuedLedgerPanel.classList.remove('lg:col-span-2');
+                issuedLedgerPanel.classList.add('lg:col-span-3');
+                ledgerActionHeader.classList.add('hidden');
+            }
+
+            refreshAllViews();
+        }
+
+        // Tab Navigation
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-red-900', 'text-white', 'shadow-sm');
+            });
+            const activeBtn = document.getElementById(`nav-${tabId}`);
+            if (activeBtn) activeBtn.classList.add('bg-red-900', 'text-white', 'shadow-sm');
+
+            if (tabId === 'audit') renderAuditReport();
+        }
+
+        function changeSession(val) {
+            currentSession = val;
+            saveState();
+            document.getElementById('auditSessionLabel').textContent = val;
+            showToast(`Academic session switched to ${val}`, 'info');
+        }
+
+        // Helpers for Inventory Counts
+        function getIssuedCountForBarcode(barcode) {
+            return loans.filter(l => l.barcode === barcode && l.status === 'Issued').length;
+        }
+
+        function isOverdue(dueDateStr) {
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            const due = new Date(dueDateStr);
+            return due < today;
+        }
+
+        // Dashboard Stats & Recent Activity
+        function renderDashboard() {
+            const totalCopies = books.reduce((sum, b) => sum + Number(b.copies), 0);
+            const activeLoans = loans.filter(l => l.status === 'Issued');
+            const overdueLoans = activeLoans.filter(l => isOverdue(l.dueDate));
+            const availableCopies = Math.max(0, totalCopies - activeLoans.length);
+
+            document.getElementById('statTotalBooks').textContent = totalCopies;
+            document.getElementById('statIssuedBooks').textContent = activeLoans.length;
+            document.getElementById('statAvailableBooks').textContent = availableCopies;
+            document.getElementById('statOverdueBooks').textContent = overdueLoans.length;
+
+            const tbody = document.getElementById('recentActivityTable');
+            if (loans.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" class="p-4 text-center text-slate-400">No circulation records found.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = [...loans].reverse().slice(0, 6).map(loan => {
+                const overdue = loan.status === 'Issued' && isOverdue(loan.dueDate);
+                let badge = `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold">Returned</span>`;
+                if (loan.status === 'Issued') {
+                    badge = overdue
+                        ? `<span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 font-bold">Overdue</span>`
+                        : `<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-bold">Issued</span>`;
+                }
+                return `
+                    <tr class="hover:bg-slate-50">
+                        <td class="p-3 font-semibold text-slate-800">${loan.bookTitle} <span class="text-slate-400 font-normal">(${loan.barcode})</span></td>
+                        <td class="p-3">${loan.studentName}</td>
+                        <td class="p-3">${loan.studentClass} (Roll ${loan.studentRoll})</td>
+                        <td class="p-3">${loan.issueDate}</td>
+                        <td class="p-3 font-medium">${loan.dueDate}</td>
+                        <td class="p-3">${badge}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // Book Catalog Rendering & Filtering
+        function filterCatalog() {
+            const query = document.getElementById('catalogSearchInput').value.toLowerCase().trim();
+            const subject = document.getElementById('subjectFilter').value;
+            const grid = document.getElementById('catalogGrid');
+            const isStaff = currentUser && currentUser.role === 'staff';
+
+            const filtered = books.filter(b => {
+                const matchesQuery = b.title.toLowerCase().includes(query) ||
+                                     b.author.toLowerCase().includes(query) ||
+                                     b.barcode.toLowerCase().includes(query);
+                const matchesSubject = subject === 'ALL' || b.subject === subject;
+                return matchesQuery && matchesSubject;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-full bg-white p-8 rounded-2xl text-center text-slate-400 border border-slate-200">No books match your search criteria.</div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(book => {
+                const issuedCount = getIssuedCountForBarcode(book.barcode);
+                const availCount = Math.max(0, book.copies - issuedCount);
+                const isAvail = availCount > 0;
+
+                return `
+                    <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between space-y-4">
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-red-50 text-[#800000] border border-red-200">${book.subject}</span>
+                                <span class="text-[11px] font-mono font-bold text-slate-500 bg-slate-100 px-2 py-0.5 rounded">${book.barcode}</span>
+                            </div>
+                            <h3 class="font-heading font-bold text-base text-slate-800 leading-snug">${book.title}</h3>
+                            <p class="text-xs text-slate-500"><i class="fas fa-user-edit mr-1 text-slate-400"></i> ${book.author}</p>
+                        </div>
+
+                        <div class="pt-3 border-t border-slate-100 space-y-3">
+                            <div class="flex items-center justify-between text-xs">
+                                <span class="text-slate-500"><i class="fas fa-map-marker-alt text-amber-600 mr-1"></i> ${book.shelf}</span>
+                                <span class="font-bold ${isAvail ? 'text-emerald-700' : 'text-rose-600'}">
+                                    ${availCount} / ${book.copies} Available
+                                </span>
+                            </div>
+
+                            ${isStaff ? `
+                                <div class="flex items-center gap-2">
+                                    <button onclick="quickSelectForIssue('${book.barcode}')" ${!isAvail ? 'disabled' : ''} class="flex-1 ${isAvail ? 'kvs-burgundy hover:bg-red-900 text-white' : 'bg-slate-200 text-slate-400 cursor-not-allowed'} font-bold text-xs py-2 rounded-lg transition">
+                                        <i class="fas fa-hand-holding-heart mr-1"></i> Issue Slot
+                                    </button>
+                                    <button onclick="deleteBook('${book.barcode}')" title="Remove Book" class="px-3 py-2 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-lg text-xs transition">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            ` : ''}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function quickSelectForIssue(barcode) {
+            switchTab('issue-return');
+            document.getElementById('issueBarcode').value = barcode;
+            showToast(`Selected ${barcode} for issue.`, 'info');
+        }
+
+        // Add / Delete Book Modal (Staff Only)
+        function openAddBookModal() {
+            document.getElementById('addBookModal').classList.remove('hidden');
+        }
+
+        function closeAddBookModal() {
+            document.getElementById('addBookModal').classList.add('hidden');
+        }
+
+        function handleAddBook(e) {
+            e.preventDefault();
+            const barcode = document.getElementById('newBookBarcode').value.trim().toUpperCase();
+            const title = document.getElementById('newBookTitle').value.trim();
+            const author = document.getElementById('newBookAuthor').value.trim();
+            const subject = document.getElementById('newBookSubject').value;
+            const copies = parseInt(document.getElementById('newBookCopies').value, 10);
+            const shelf = document.getElementById('newBookShelf').value.trim();
+
+            if (books.some(b => b.barcode === barcode)) {
+                showToast(`Barcode ${barcode} already exists in catalog!`, 'error');
+                return;
+            }
+
+            books.unshift({ barcode, title, author, subject, copies, shelf });
+            saveState();
+            closeAddBookModal();
+            e.target.reset();
+            refreshAllViews();
+            showToast(`Added "${title}" (${barcode}) to catalog.`, 'success');
+        }
+
+        function deleteBook(barcode) {
+            if (getIssuedCountForBarcode(barcode) > 0) {
+                showToast('Cannot delete book while copies are currently issued!', 'error');
+                return;
+            }
+            books = books.filter(b => b.barcode !== barcode);
+            saveState();
+            refreshAllViews();
+            showToast(`Book ${barcode} removed from inventory.`, 'info');
+        }
+
+        // Issue, Return & Renew Workflow
+        function handleIssueBook(e) {
+            e.preventDefault();
+            const barcode = document.getElementById('issueBarcode').value.trim().toUpperCase();
+            const studentName = document.getElementById('issueStudentName').value.trim();
+            const studentClass = document.getElementById('issueStudentClass').value;
+            const studentRoll = document.getElementById('issueStudentRoll').value.trim();
+            const issueDate = document.getElementById('issueDate').value;
+
+            const book = books.find(b => b.barcode === barcode);
+            if (!book) {
+                showToast(`Book with barcode "${barcode}" not found in catalog.`, 'error');
+                return;
+            }
+
+            const avail = book.copies - getIssuedCountForBarcode(barcode);
+            if (avail <= 0) {
+                showToast(`All copies of "${book.title}" are currently issued out.`, 'error');
+                return;
+            }
+
+            // Enforce Rule 1: Strictly 1 book per student at a time
+            const existingLoan = loans.find(l =>
+                l.status === 'Issued' &&
+                l.studentClass === studentClass &&
+                l.studentRoll === studentRoll
+            );
+            if (existingLoan) {
+                showToast(`Rule Violation: Roll ${studentRoll} (${studentClass}) already holds "${existingLoan.bookTitle}".`, 'error');
+                return;
+            }
+
+            // Enforce Rule 2: 14-day return window
+            const dueObj = new Date(issueDate);
+            dueObj.setDate(dueObj.getDate() + 14);
+            const dueDate = dueObj.toISOString().split('T')[0];
+
+            loans.push({
+                id: 'LN-' + Date.now().toString().slice(-5),
+                barcode: book.barcode,
+                bookTitle: book.title,
+                studentName,
+                studentClass,
+                studentRoll,
+                issueDate,
+                dueDate,
+                status: 'Issued'
+            });
+
+            saveState();
+            e.target.reset();
+            setDefaultIssueDate();
+            refreshAllViews();
+            showToast(`Issued "${book.title}" to ${studentName}. Due: ${dueDate}`, 'success');
+        }
+
+        function returnBook(loanId) {
+            const loan = loans.find(l => l.id === loanId);
+            if (!loan) return;
+            loan.status = 'Returned';
+            loan.returnDate = new Date().toISOString().split('T')[0];
+            saveState();
+            refreshAllViews();
+            showToast(`Returned "${loan.bookTitle}". Verify zero pen/pencil marks!`, 'success');
+        }
+
+        function renewBook(loanId) {
+            const loan = loans.find(l => l.id === loanId);
+            if (!loan) return;
+            const currentDue = new Date(loan.dueDate);
+            currentDue.setDate(currentDue.getDate() + 14);
+            loan.dueDate = currentDue.toISOString().split('T')[0];
+            saveState();
+            refreshAllViews();
+            showToast(`Renewed "${loan.bookTitle}" for 14 days. New Due Date: ${loan.dueDate}`, 'info');
+        }
+
+        function renderIssuedTable() {
+            const query = document.getElementById('issuedSearchInput').value.toLowerCase().trim();
+            const tbody = document.getElementById('activeIssuedTable');
+            const isStaff = currentUser && currentUser.role === 'staff';
+
+            const activeLoans = loans.filter(l => {
+                if (l.status !== 'Issued') return false;
+                if (!isStaff && currentUser) {
+                    // Students see their own active loan or all if none matches
+                }
+                return l.bookTitle.toLowerCase().includes(query) ||
+                       l.studentName.toLowerCase().includes(query) ||
+                       l.barcode.toLowerCase().includes(query) ||
+                       l.studentClass.toLowerCase().includes(query);
+            });
+
+            if (activeLoans.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" class="p-6 text-center text-slate-400">No active issued books found.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = activeLoans.map(loan => {
+                const overdue = isOverdue(loan.dueDate);
+                return `
+                    <tr class="hover:bg-slate-50">
+                        <td class="p-3">
+                            <div class="font-bold text-slate-800">${loan.bookTitle}</div>
+                            <div class="text-[11px] font-mono text-slate-500">${loan.barcode} • ID: ${loan.id}</div>
+                        </td>
+                        <td class="p-3">
+                            <div class="font-semibold text-slate-800">${loan.studentName}</div>
+                            <div class="text-[11px] text-slate-500">Class ${loan.studentClass} • Roll ${loan.studentRoll}</div>
+                        </td>
+                        <td class="p-3">
+                            <div class="text-slate-600">Out: ${loan.issueDate}</div>
+                            <div class="font-bold ${overdue ? 'text-rose-600' : 'text-emerald-700'}">Due: ${loan.dueDate}</div>
+                        </td>
+                        <td class="p-3">
+                            ${overdue
+                                ? `<span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 font-bold">Overdue</span>`
+                                : `<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-bold">Active (14d)</span>`
+                            }
+                        </td>
+                        ${isStaff ? `
+                            <td class="p-3 text-right space-x-1 whitespace-nowrap">
+                                <button onclick="renewBook('${loan.id}')" class="px-2.5 py-1.5 bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold rounded-lg transition">
+                                    <i class="fas fa-redo-alt mr-1"></i>Renew
+                                </button>
+                                <button onclick="returnBook('${loan.id}')" class="px-2.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-lg transition">
+                                    <i class="fas fa-check mr-1"></i>Return
+                                </button>
+                            </td>
+                        ` : ''}
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // Audit Report Generation
+        function renderAuditReport() {
+            const totalTitles = books.length;
+            const totalCopies = books.reduce((s, b) => s + Number(b.copies), 0);
+            const activeLoans = loans.filter(l => l.status === 'Issued');
+            const overdueCount = activeLoans.filter(l => isOverdue(l.dueDate)).length;
+
+            document.getElementById('auditSessionLabel').textContent = currentSession;
+            document.getElementById('auditTotalTitles').textContent = totalTitles;
+            document.getElementById('auditTotalCopies').textContent = totalCopies;
+            document.getElementById('auditActiveLoans').textContent = activeLoans.length;
+            document.getElementById('auditOverdueCount').textContent = overdueCount;
+            document.getElementById('auditDateStamp').textContent = new Date().toLocaleDateString('en-IN', { dateStyle: 'long' });
+
+            const subjects = ['Computer Science', 'Physics', 'Chemistry', 'Mathematics', 'Biology', 'Hindi & English', 'General Reference'];
+            const tbody = document.getElementById('auditSubjectTable');
+
+            tbody.innerHTML = subjects.map(subj => {
+                const subjBooks = books.filter(b => b.subject === subj);
+                const copies = subjBooks.reduce((s, b) => s + Number(b.copies), 0);
+                const issued = subjBooks.reduce((s, b) => s + getIssuedCountForBarcode(b.barcode), 0);
+                const avail = Math.max(0, copies - issued);
+                return `
+                    <tr>
+                        <td class="p-3 font-semibold text-slate-800">${subj}</td>
+                        <td class="p-3">${subjBooks.length}</td>
+                        <td class="p-3 font-bold">${copies}</td>
+                        <td class="p-3 text-amber-700 font-semibold">${issued}</td>
+                        <td class="p-3 text-emerald-700 font-bold">${avail}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // Barcode Scanner Integration
+        function openScanner(mode) {
+            scanTargetMode = mode;
+            document.getElementById('scannerModal').classList.remove('hidden');
+            try {
+                html5QrcodeScanner = new Html5Qrcode("reader");
+                html5QrcodeScanner.start(
+                    { facingMode: "environment" },
+                    { fps: 10, qrbox: { width: 220, height: 140 } },
+                    (decodedText) => {
+                        handleScannedResult(decodedText);
+                    },
+                    () => {}
+                ).catch(() => {
+                    document.getElementById('reader').innerHTML = `<div class="p-4 text-center text-slate-300"><i class="fas fa-video-slash text-2xl mb-2 text-amber-400"></i><p>Camera unavailable in preview frame. Use manual barcode input below.</p></div>`;
+                });
+            } catch (err) {
+                document.getElementById('reader').innerHTML = `<div class="p-4 text-center text-slate-300"><p>Use manual barcode input below.</p></div>`;
+            }
+        }
+
+        function closeScanner() {
+            document.getElementById('scannerModal').classList.add('hidden');
+            if (html5QrcodeScanner) {
+                html5QrcodeScanner.stop().catch(() => {});
+                html5QrcodeScanner = null;
+            }
+        }
+
+        function submitManualScan() {
+            const val = document.getElementById('manualScanInput').value.trim();
+            if (!val) return;
+            handleScannedResult(val);
+            document.getElementById('manualScanInput').value = '';
+        }
+
+        function handleScannedResult(code) {
+            const cleanCode = code.trim().toUpperCase();
+            closeScanner();
+            if (scanTargetMode === 'add') {
+                openAddBookModal();
+                document.getElementById('newBookBarcode').value = cleanCode;
+            } else {
+                switchTab('issue-return');
+                document.getElementById('issueBarcode').value = cleanCode;
+            }
+            showToast(`Scanned Barcode: ${cleanCode}`, 'success');
+        }
+
+        function setDefaultIssueDate() {
+            const dateInput = document.getElementById('issueDate');
+            if (dateInput) dateInput.value = new Date().toISOString().split('T')[0];
+        }
+
+        function refreshAllViews() {
+            renderDashboard();
+            filterCatalog();
+            renderIssuedTable();
+            renderAuditReport();
+        }
+
+        // Initialize on Window Load
+        window.onload = function () {
+            document.getElementById('sessionSelect').value = currentSession;
+            setDefaultIssueDate();
+            applyAuthUI();
+            refreshAllViews();
+        };
+    </script>
+</body>
+</html>
