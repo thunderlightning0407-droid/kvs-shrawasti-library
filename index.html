@@ -31,12 +31,6 @@
         .kvs-burgundy {
             background-color: #800000;
         }
-        .text-kvs-burgundy {
-            color: #800000;
-        }
-        .border-kvs-burgundy {
-            border-color: #800000;
-        }
         .library-bg {
             background-color: #110808;
             background-image: radial-gradient(#2d1010 1px, transparent 1px), radial-gradient(#1e0a0a 1px, #110808 1px);
@@ -67,7 +61,6 @@
     <div id="landingPage" class="fixed inset-0 z-50 flex flex-col library-bg overflow-y-auto custom-scrollbar">
         <header class="w-full bg-[#500000]/90 border-b-4 border-[#D4AF37] shadow-2xl py-4 px-6 text-center backdrop-blur-md">
             <div class="max-w-5xl mx-auto flex flex-col items-center justify-center space-y-1">
-                <!-- Study Dedicated SVG Logo -->
                 <div class="w-16 h-16 bg-white rounded-full p-1 shadow-xl border-2 border-[#D4AF37] mb-1">
                     <svg viewBox="0 0 100 100" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
                         <circle cx="50" cy="50" r="48" fill="#800000" stroke="#D4AF37" stroke-width="3" />
@@ -104,7 +97,7 @@
                     <i class="fas fa-book-reader text-amber-400"></i> Pustakalaya Entry Dashboard
                 </div>
                 <h2 class="text-2xl sm:text-3xl font-heading font-bold text-white">Select Your Login Portal</h2>
-                <p class="text-slate-300 text-xs sm:text-sm">Enter your library access details to browse catalogs, borrow books, or manage inventory slots.</p>
+                <p class="text-slate-300 text-xs sm:text-sm">Enter your library access details to check your borrowed books, due dates, or manage inventory.</p>
             </div>
 
             <div class="w-full grid grid-cols-1 md:grid-cols-2 gap-6 max-w-3xl">
@@ -118,7 +111,7 @@
                                 </div>
                                 <div>
                                     <h3 class="font-heading font-bold text-white text-base">Student Portal</h3>
-                                    <p class="text-[11px] text-slate-400">Read-Only Catalog Access</p>
+                                    <p class="text-[11px] text-slate-400">View Issued Book & Return Date</p>
                                 </div>
                             </div>
                             <span class="text-[10px] bg-amber-400/20 text-amber-300 px-2 py-0.5 rounded font-bold uppercase">Student</span>
@@ -166,7 +159,7 @@
                                 </div>
                                 <div>
                                     <h3 class="font-heading font-bold text-white text-base">Teacher Portal</h3>
-                                    <p class="text-[11px] text-slate-400">Full Edit & Ingestion Rights</p>
+                                    <p class="text-[11px] text-slate-400">Full Edit & Cloud Sync Rights</p>
                                 </div>
                             </div>
                             <span class="text-[10px] bg-red-500/20 text-red-300 px-2 py-0.5 rounded font-bold uppercase">Staff</span>
@@ -235,6 +228,10 @@
                 </div>
 
                 <div class="flex items-center gap-3">
+                    <button onclick="syncFromCloud(true)" title="Refresh Cloud Data" class="bg-red-950/70 hover:bg-red-900 text-amber-300 text-xs font-bold px-3 py-1.5 rounded-lg border border-amber-500/30 transition flex items-center gap-1.5">
+                        <i id="syncIcon" class="fas fa-sync-alt"></i> <span class="hidden sm:inline">Sync</span>
+                    </button>
+
                     <div class="hidden md:flex items-center bg-red-950/60 border border-amber-500/40 rounded-lg px-3 py-1.5">
                         <i class="fas fa-calendar-alt text-amber-400 mr-2 text-xs"></i>
                         <span class="text-xs text-amber-200 mr-2 font-semibold">Session:</span>
@@ -274,6 +271,18 @@
     <div id="toastContainer" class="fixed top-24 right-5 z-50 flex flex-col gap-2 max-w-md no-print"></div>
 
     <main class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8 space-y-8">
+        <!-- STUDENT PERSONAL BORROWED BOOKS BANNER -->
+        <div id="studentBorrowedPanel" class="hidden bg-white rounded-2xl shadow-md border-2 border-amber-400 p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                <div>
+                    <h3 id="studentWelcomeTitle" class="font-heading font-extrabold text-lg text-[#800000]">My Borrowed Books & Return Date</h3>
+                    <p class="text-xs text-slate-500">Your active and past library book records</p>
+                </div>
+                <span class="text-xs font-bold bg-amber-100 text-amber-900 px-3 py-1 rounded-full">14-Day Loan Policy</span>
+            </div>
+            <div id="studentLoansList" class="space-y-3 text-xs"></div>
+        </div>
+
         <!-- TAB 1: DASHBOARD -->
         <section id="tab-dashboard" class="tab-content space-y-6">
             <div class="bg-gradient-to-r from-[#800000] via-red-900 to-[#800000] rounded-2xl p-6 text-white shadow-xl border-b-4 border-[#D4AF37] flex flex-col md:flex-row items-center justify-between gap-6">
@@ -285,7 +294,7 @@
                         Pustakalaya Prabandhan Pranali
                     </h2>
                     <p class="text-slate-200 text-sm max-w-2xl leading-relaxed">
-                        Welcome to Kendriya Vidyalaya Shrawasti Library System. Browse available titles, check loan status, and access subject resources.
+                        Welcome to Kendriya Vidyalaya Shrawasti Library System. Browse available titles, check return due dates, and access subject resources.
                     </p>
                 </div>
                 <div id="quickIngestWidget" class="flex items-center gap-3 bg-white/10 p-4 rounded-xl backdrop-blur-sm border border-white/20">
@@ -299,7 +308,7 @@
                 </div>
             </div>
 
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-center gap-4">
                     <div class="p-3 bg-red-100 text-[#800000] rounded-xl text-xl"><i class="fas fa-book-open"></i></div>
                     <div>
@@ -319,13 +328,6 @@
                     <div>
                         <p class="text-xs text-slate-500 font-bold uppercase tracking-wider">Available</p>
                         <h3 id="statAvailableBooks" class="text-2xl font-extrabold text-slate-800">0</h3>
-                    </div>
-                </div>
-                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-center gap-4">
-                    <div class="p-3 bg-rose-100 text-rose-700 rounded-xl text-xl"><i class="fas fa-exclamation-triangle"></i></div>
-                    <div>
-                        <p class="text-xs text-slate-500 font-bold uppercase tracking-wider">Overdue</p>
-                        <h3 id="statOverdueBooks" class="text-2xl font-extrabold text-rose-600">0</h3>
                     </div>
                 </div>
             </div>
@@ -370,7 +372,7 @@
                                 <th class="p-3">Student Name</th>
                                 <th class="p-3">Class</th>
                                 <th class="p-3">Issue Date</th>
-                                <th class="p-3">Due Date</th>
+                                <th class="p-3">Return By (Due Date)</th>
                                 <th class="p-3 rounded-r-lg">Status</th>
                             </tr>
                         </thead>
@@ -473,8 +475,8 @@
                                 <tr>
                                     <th class="p-3">Book / Barcode</th>
                                     <th class="p-3">Student</th>
-                                    <th class="p-3">Due Date</th>
-                                    <th class="p-3">Fine Status</th>
+                                    <th class="p-3">Issue Date</th>
+                                    <th class="p-3">Return By (Due Date)</th>
                                     <th class="p-3">Actions</th>
                                 </tr>
                             </thead>
@@ -491,8 +493,7 @@
                 <h2 class="text-2xl font-heading font-extrabold text-[#800000]">Kendriya Vidyalaya Shrawasti — Library Rules</h2>
                 <ul class="list-disc pl-6 space-y-2 text-sm text-slate-700">
                     <li>Only <strong>1 book</strong> may be issued per student at any given time.</li>
-                    <li>The standard loan period is <strong>14 days</strong>. Renewals must be requested on or before the due date.</li>
-                    <li>Overdue books attract a fine of <strong>₹2 per day</strong> after the 14-day due date.</li>
+                    <li>The standard loan period is <strong>14 days</strong>. Please return or renew the book on or before the due date.</li>
                     <li>Writing with ink/pen, highlighting, or folding pages is strictly prohibited. Erase all pencil marks before returning.</li>
                 </ul>
             </div>
@@ -577,6 +578,8 @@
     </div>
 
     <script>
+        const DB_URL = 'https://kvs-shrawasti-library-default-rtdb.asia-southeast1.firebasedatabase.app';
+
         const DEFAULT_BOOKS = [
             { barcode: 'KVS-CS-101', title: 'Computer Science with Python (Class XII)', author: 'Sumita Arora', subject: 'Computer Science', status: 'available' },
             { barcode: 'KVS-PHY-201', title: 'NCERT Physics Part I & II (Class XII)', author: 'NCERT', subject: 'Physics', status: 'available' },
@@ -594,9 +597,62 @@
         let html5QrCode = null;
         let scannerMode = 'issue';
 
-        function saveState() {
+        function saveLocalOnly() {
             localStorage.setItem('kvs_books', JSON.stringify(state.books));
             localStorage.setItem('kvs_loans', JSON.stringify(state.loans));
+        }
+
+        async function saveState() {
+            saveLocalOnly();
+            try {
+                await Promise.all([
+                    fetch(`${DB_URL}/books.json`, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(state.books)
+                    }),
+                    fetch(`${DB_URL}/loans.json`, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(state.loans)
+                    })
+                ]);
+            } catch (err) {
+                showToast('Saved locally; cloud sync pending check.', 'error');
+            }
+        }
+
+        async function syncFromCloud(showMsg = false) {
+            const icon = document.getElementById('syncIcon');
+            if (icon) icon.classList.add('fa-spin');
+            try {
+                const [booksRes, loansRes] = await Promise.all([
+                    fetch(`${DB_URL}/books.json`),
+                    fetch(`${DB_URL}/loans.json`)
+                ]);
+                const cloudBooks = await booksRes.json();
+                const cloudLoans = await loansRes.json();
+
+                if (Array.isArray(cloudBooks) && cloudBooks.length > 0) {
+                    state.books = cloudBooks;
+                } else {
+                    state.books = DEFAULT_BOOKS;
+                    await fetch(`${DB_URL}/books.json`, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(DEFAULT_BOOKS)
+                    });
+                }
+
+                state.loans = Array.isArray(cloudLoans) ? cloudLoans : [];
+                saveLocalOnly();
+                renderAll();
+                if (showMsg) showToast('Synced latest data from cloud!');
+            } catch (err) {
+                if (showMsg) showToast('Could not connect to Firebase database.', 'error');
+            } finally {
+                if (icon) icon.classList.remove('fa-spin');
+            }
         }
 
         function showToast(message, type = 'success') {
@@ -609,21 +665,21 @@
             setTimeout(() => toast.remove(), 3000);
         }
 
-        function handleStudentLogin(e) {
+        async function handleStudentLogin(e) {
             e.preventDefault();
             state.user = {
                 role: 'student',
                 name: document.getElementById('studentLoginName').value.trim(),
                 classSec: document.getElementById('studentLoginClass').value,
-                roll: document.getElementById('studentLoginRoll').value
+                roll: String(document.getElementById('studentLoginRoll').value).trim()
             };
             document.getElementById('landingPage').classList.add('hidden');
             renderAuthHeader();
-            renderAll();
+            await syncFromCloud(false);
             showToast(`Welcome, ${state.user.name}!`);
         }
 
-        function handleTeacherLogin(e) {
+        async function handleTeacherLogin(e) {
             e.preventDefault();
             const id = document.getElementById('teacherLoginId').value.trim();
             const pass = document.getElementById('teacherLoginPass').value;
@@ -634,8 +690,7 @@
                 document.getElementById('teacherLoginId').value = '';
                 document.getElementById('teacherLoginPass').value = '';
                 renderAuthHeader();
-                renderAll();
-                showToast('Staff access authenticated!');
+                await syncFromCloud(true);
             } else {
                 showToast('Invalid Staff ID or Password!', 'error');
             }
@@ -644,6 +699,7 @@
         function logout() {
             state.user = null;
             document.getElementById('landingPage').classList.remove('hidden');
+            document.getElementById('studentBorrowedPanel').classList.add('hidden');
             document.getElementById('teacherLoginId').value = '';
             document.getElementById('teacherLoginPass').value = '';
         }
@@ -671,6 +727,45 @@
             }
         }
 
+        function renderStudentBorrowedPanel() {
+            const panel = document.getElementById('studentBorrowedPanel');
+            const title = document.getElementById('studentWelcomeTitle');
+            const list = document.getElementById('studentLoansList');
+
+            if (!state.user || state.user.role !== 'student') {
+                panel.classList.add('hidden');
+                return;
+            }
+
+            panel.classList.remove('hidden');
+            title.textContent = `${state.user.name} — My Borrowed Books (${state.user.classSec}, Roll ${state.user.roll})`;
+
+            const myLoans = state.loans.filter(l =>
+                String(l.studentRoll).trim() === state.user.roll &&
+                l.studentClass === state.user.classSec
+            );
+
+            if (myLoans.length === 0) {
+                list.innerHTML = `<div class="p-4 rounded-xl bg-slate-50 text-slate-600 border border-slate-200">You currently have no books issued under this Roll No. & Class.</div>`;
+                return;
+            }
+
+            list.innerHTML = myLoans.map(l => `
+                <div class="p-4 rounded-xl border ${l.returned ? 'bg-slate-50 border-slate-200' : 'bg-amber-50/70 border-amber-300'} flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <div class="font-bold text-slate-900 text-sm">${l.bookTitle} <span class="font-mono text-xs text-slate-500">(${l.barcode})</span></div>
+                        <div class="text-slate-600 mt-1">
+                            <span><strong>Issued On:</strong> ${l.issueDate}</span> &nbsp;|&nbsp;
+                            <span class="text-[#800000]"><strong>Return By (Due Date):</strong> ${l.dueDate}</span>
+                        </div>
+                    </div>
+                    <span class="self-start sm:self-center px-3 py-1 rounded-full font-bold ${l.returned ? 'bg-emerald-100 text-emerald-800' : 'bg-[#800000] text-amber-200'}">
+                        ${l.returned ? 'Returned' : 'Currently Issued'}
+                    </span>
+                </div>
+            `).join('');
+        }
+
         function switchTab(tabName) {
             document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
             document.getElementById(`tab-${tabName}`).classList.remove('hidden');
@@ -683,26 +778,15 @@
             showToast(`Session set to ${val}`);
         }
 
-        function calculateFine(dueDateStr) {
-            const today = new Date();
-            today.setHours(0, 0, 0, 0);
-            const due = new Date(dueDateStr);
-            due.setHours(0, 0, 0, 0);
-            const diffDays = Math.floor((today - due) / (1000 * 60 * 60 * 24));
-            return diffDays > 0 ? { days: diffDays, amount: diffDays * 2 } : { days: 0, amount: 0 };
-        }
-
         function renderStats() {
             const total = state.books.length;
             const activeLoans = state.loans.filter(l => !l.returned);
             const issued = activeLoans.length;
             const available = state.books.filter(b => b.status === 'available').length;
-            const overdue = activeLoans.filter(l => calculateFine(l.dueDate).amount > 0).length;
 
             document.getElementById('statTotalBooks').textContent = total;
             document.getElementById('statIssuedBooks').textContent = issued;
             document.getElementById('statAvailableBooks').textContent = available;
-            document.getElementById('statOverdueBooks').textContent = overdue;
         }
 
         function filterCatalog() {
@@ -732,7 +816,7 @@
                             <span class="text-xs font-bold ${isAvail ? 'text-emerald-700' : 'text-rose-600'}">
                                 <i class="fas ${isAvail ? 'fa-check-circle' : 'fa-clock'}"></i> ${isAvail ? 'Available' : 'Issued'}
                             </span>
-                            ${isAvail ? `<button onclick="prefillIssue('${b.barcode}')" class="text-xs font-bold text-[#800000] hover:underline">Select for Issue</button>` : ''}
+                            ${isAvail && state.user?.role === 'teacher' ? `<button onclick="prefillIssue('${b.barcode}')" class="text-xs font-bold text-[#800000] hover:underline">Select for Issue</button>` : ''}
                         </div>
                     </div>
                 `;
@@ -744,7 +828,7 @@
             switchTab('issue-return');
         }
 
-        function handleIssueBook(e) {
+        async function handleIssueBook(e) {
             e.preventDefault();
             if (!state.user || state.user.role !== 'teacher') {
                 return showToast('Only authenticated staff can issue books!', 'error');
@@ -753,14 +837,14 @@
             const barcode = document.getElementById('issueBarcode').value.trim();
             const studentName = document.getElementById('issueStudentName').value.trim();
             const studentClass = document.getElementById('issueStudentClass').value;
-            const studentRoll = document.getElementById('issueStudentRoll').value.trim();
+            const studentRoll = String(document.getElementById('issueStudentRoll').value).trim();
             const issueDate = document.getElementById('issueDate').value;
 
             const book = state.books.find(b => b.barcode.toLowerCase() === barcode.toLowerCase());
             if (!book) return showToast('Book barcode not found in catalog!', 'error');
             if (book.status !== 'available') return showToast('Book is already issued!', 'error');
 
-            const activeStudentLoan = state.loans.find(l => !l.returned && l.studentRoll === studentRoll && l.studentClass === studentClass);
+            const activeStudentLoan = state.loans.find(l => !l.returned && String(l.studentRoll).trim() === studentRoll && l.studentClass === studentClass);
             if (activeStudentLoan) return showToast('Rule violation: Max 1 book allowed per student!', 'error');
 
             const due = new Date(issueDate);
@@ -780,14 +864,14 @@
                 returned: false
             });
 
-            saveState();
+            await saveState();
             renderAll();
             document.getElementById('issueBookForm').reset();
             document.getElementById('issueDate').valueAsDate = new Date();
             showToast(`Issued "${book.title}" to ${studentName}`);
         }
 
-        function returnBook(loanId) {
+        async function returnBook(loanId) {
             if (!state.user || state.user.role !== 'teacher') {
                 return showToast('Only authenticated staff can mark returns!', 'error');
             }
@@ -796,7 +880,7 @@
             loan.returned = true;
             const book = state.books.find(b => b.barcode === loan.barcode);
             if (book) book.status = 'available';
-            saveState();
+            await saveState();
             renderAll();
             showToast('Book returned successfully!');
         }
@@ -812,24 +896,25 @@
                     <td class="p-3">${l.studentName}</td>
                     <td class="p-3">${l.studentClass}</td>
                     <td class="p-3">${l.issueDate}</td>
-                    <td class="p-3">${l.dueDate}</td>
+                    <td class="p-3 font-bold text-[#800000]">${l.dueDate}</td>
                     <td class="p-3"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${l.returned ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-800'}">${l.returned ? 'Returned' : 'Issued'}</span></td>
                 </tr>
             `).join('') || `<tr><td colspan="6" class="p-4 text-center text-slate-400">No issue logs yet.</td></tr>`;
 
             const activeLoans = state.loans.filter(l => !l.returned);
-            activeBody.innerHTML = activeLoans.map(l => {
-                const fine = calculateFine(l.dueDate);
-                return `
-                    <tr>
-                        <td class="p-3"><div class="font-bold text-slate-800">${l.bookTitle}</div><div class="font-mono text-[10px] text-slate-500">${l.barcode}</div></td>
-                        <td class="p-3">${l.studentName} (${l.studentClass})</td>
-                        <td class="p-3">${l.dueDate}</td>
-                        <td class="p-3 font-bold ${fine.amount > 0 ? 'text-rose-600' : 'text-emerald-700'}">${fine.amount > 0 ? `₹${fine.amount} (${fine.days}d)` : 'No Fine'}</td>
-                        <td class="p-3"><button onclick="returnBook(${l.id})" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-3 py-1 rounded-lg">Return</button></td>
-                    </tr>
-                `;
-            }).join('') || `<tr><td colspan="5" class="p-4 text-center text-slate-400">No active loans.</td></tr>`;
+            activeBody.innerHTML = activeLoans.map(l => `
+                <tr>
+                    <td class="p-3"><div class="font-bold text-slate-800">${l.bookTitle}</div><div class="font-mono text-[10px] text-slate-500">${l.barcode}</div></td>
+                    <td class="p-3">${l.studentName} (${l.studentClass}, Roll ${l.studentRoll})</td>
+                    <td class="p-3">${l.issueDate}</td>
+                    <td class="p-3 font-bold text-[#800000]">${l.dueDate}</td>
+                    <td class="p-3">
+                        ${state.user?.role === 'teacher'
+                            ? `<button onclick="returnBook(${l.id})" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-3 py-1 rounded-lg">Return</button>`
+                            : `<span class="text-slate-400 italic">Staff only</span>`}
+                    </td>
+                </tr>
+            `).join('') || `<tr><td colspan="5" class="p-4 text-center text-slate-400">No active loans.</td></tr>`;
 
             auditBody.innerHTML = state.books.map(b => `
                 <tr>
@@ -850,8 +935,11 @@
             document.getElementById('addBookModal').classList.add('hidden');
         }
 
-        function handleAddBook(e) {
+        async function handleAddBook(e) {
             e.preventDefault();
+            if (!state.user || state.user.role !== 'teacher') {
+                return showToast('Only authenticated staff can add books!', 'error');
+            }
             const newBook = {
                 barcode: document.getElementById('newBookBarcode').value.trim(),
                 title: document.getElementById('newBookTitle').value.trim(),
@@ -860,11 +948,11 @@
                 status: 'available'
             };
             state.books.push(newBook);
-            saveState();
+            await saveState();
             renderAll();
             closeAddBookModal();
             e.target.reset();
-            showToast('Book added to inventory!');
+            showToast('Book added to cloud inventory!');
         }
 
         function openScanner(mode) {
@@ -902,10 +990,12 @@
             renderStats();
             filterCatalog();
             renderTables();
+            renderStudentBorrowedPanel();
         }
 
         document.getElementById('issueDate').valueAsDate = new Date();
         renderAll();
+        syncFromCloud(false);
     </script>
 </body>
 </html>
