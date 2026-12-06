@@ -412,8 +412,8 @@
             <div class="bg-white p-6 rounded-2xl shadow-md border border-slate-200 space-y-4">
                 <div class="flex flex-col md:flex-row items-center justify-between gap-4">
                     <div>
-                        <h2 class="text-2xl font-heading font-extrabold text-slate-800">Book Inventory & Categories</h2>
-                        <p class="text-xs text-slate-500">Browse by Book Type (Fiction, Non-Fiction, NCERT, Reference) or Subject.</p>
+                        <h2 id="catalogHeadingTitle" class="text-2xl font-heading font-extrabold text-slate-800">Book Inventory & Categories</h2>
+                        <p id="catalogHeadingSub" class="text-xs text-slate-500">Browse by Book Type (Fiction, Non-Fiction, NCERT, Reference) or Subject.</p>
                     </div>
                     <div id="addBookButtonContainer" class="hidden flex flex-wrap gap-2">
                         <button onclick="openScanner('add')" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs px-4 py-2.5 rounded-xl shadow transition flex items-center gap-2">
@@ -972,10 +972,31 @@
                 </button>
             `;
 
+            const navIssue = document.getElementById('nav-issue-return');
+            const navAudit = document.getElementById('nav-audit');
+            const quickIngest = document.getElementById('quickIngestWidget');
+
+            const mainNav = document.querySelector('header nav');
+
             if (state.user.role === 'teacher') {
                 addBtn.classList.remove('hidden');
+                if (mainNav) mainNav.classList.remove('hidden');
+                if (navIssue) navIssue.classList.remove('hidden');
+                if (navAudit) navAudit.classList.remove('hidden');
+                if (quickIngest) quickIngest.classList.remove('hidden');
+                switchTab('dashboard');
             } else {
+                // Student strictly sees ONLY:
+                // 1) Their own issued book(s) & return due date (studentBorrowedPanel)
+                // 2) Books available in library (not currently issued)
                 addBtn.classList.add('hidden');
+                if (mainNav) mainNav.classList.add('hidden');
+                if (navIssue) navIssue.classList.add('hidden');
+                if (navAudit) navAudit.classList.add('hidden');
+                if (quickIngest) quickIngest.classList.add('hidden');
+                document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+                const catTab = document.getElementById('tab-catalog');
+                if (catTab) catTab.classList.remove('hidden');
             }
         }
 
@@ -1021,6 +1042,12 @@
         }
 
         function switchTab(tabName) {
+            if (!state.user || state.user.role !== 'teacher') {
+                document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+                const catTab = document.getElementById('tab-catalog');
+                if (catTab) catTab.classList.remove('hidden');
+                return;
+            }
             document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
             document.getElementById(`tab-${tabName}`).classList.remove('hidden');
             document.querySelectorAll('nav button').forEach(btn => btn.classList.remove('bg-red-900', 'text-white'));
@@ -1051,7 +1078,21 @@
             const sub = document.getElementById('subjectFilter').value;
             const grid = document.getElementById('catalogGrid');
 
+            const isStudent = state.user && state.user.role === 'student';
+            const headingTitle = document.getElementById('catalogHeadingTitle');
+            const headingSub = document.getElementById('catalogHeadingSub');
+            if (headingTitle && headingSub) {
+                if (isStudent) {
+                    headingTitle.textContent = 'Available Books in Library';
+                    headingSub.textContent = 'Books currently available (not issued) in Kendriya Vidyalaya Shrawasti Library.';
+                } else {
+                    headingTitle.textContent = 'Book Inventory & Categories';
+                    headingSub.textContent = 'Browse by Book Type (Fiction, Non-Fiction, NCERT, Reference) or Subject.';
+                }
+            }
+
             const filtered = state.books.filter(b => {
+                if (isStudent && b.status !== 'available') return false;
                 const matchText =
                     b.title.toLowerCase().includes(q) ||
                     b.author.toLowerCase().includes(q) ||
@@ -1081,8 +1122,8 @@
                             </div>
                         </div>
                         <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
-                            <span class="text-xs font-bold ${isAvail ? 'text-emerald-700' : 'text-rose-600'}">
-                                <i class="fas ${isAvail ? 'fa-check-circle' : 'fa-clock'}"></i> ${isAvail ? 'Available' : 'Issued'}
+                            <span class="text-xs font-bold px-2.5 py-1 rounded-full ${isAvail ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-700'}">
+                                <i class="fas ${isAvail ? 'fa-check-circle' : 'fa-clock'}"></i> ${isAvail ? 'Available in Library' : 'Currently Issued'}
                             </span>
                             ${isAvail && state.user?.role === 'teacher' ? `<button onclick="prefillIssue('${b.barcode}')" class="text-xs font-bold text-[#800000] hover:underline">Select for Issue</button>` : ''}
                         </div>
@@ -1367,6 +1408,9 @@
         }
 
         function openAddBookModal() {
+            if (!state.user || state.user.role !== 'teacher') {
+                return showToast('Only Staff / Teachers can add books.', 'error');
+            }
             document.getElementById('addBookModal').classList.remove('hidden');
         }
 
@@ -1399,6 +1443,9 @@
         }
 
         function openScanner(mode) {
+            if (!state.user || state.user.role !== 'teacher') {
+                return showToast('Barcode scanner is for Staff / Teachers only.', 'error');
+            }
             scannerMode = mode;
             document.getElementById('scannerModal').classList.remove('hidden');
             html5QrCode = new Html5Qrcode('qr-reader');
