@@ -831,6 +831,15 @@
         let html5QrCode = null;
         let scannerMode = 'issue';
 
+        function escapeAttr(val) {
+            return String(val ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;');
+        }
+
         function getTodayStr() {
             return new Date().toISOString().split('T')[0];
         }
@@ -986,9 +995,6 @@
                 if (quickIngest) quickIngest.classList.remove('hidden');
                 switchTab('dashboard');
             } else {
-                // Student strictly sees ONLY:
-                // 1) Their own issued book(s) & return due date (studentBorrowedPanel)
-                // 2) Books available in library (not currently issued)
                 addBtn.classList.add('hidden');
                 if (mainNav) mainNav.classList.add('hidden');
                 if (navIssue) navIssue.classList.add('hidden');
@@ -1106,6 +1112,7 @@
             grid.innerHTML = filtered.map(b => {
                 const isAvail = b.status === 'available';
                 const bType = b.bookType || 'Reference Books';
+                const safeBarcode = escapeAttr(b.barcode);
                 return `
                     <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
                         <div class="space-y-2">
@@ -1121,11 +1128,16 @@
                                 <div><strong>Book Price:</strong> ₹${b.price || '0'}</div>
                             </div>
                         </div>
-                        <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
+                        <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
                             <span class="text-xs font-bold px-2.5 py-1 rounded-full ${isAvail ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-700'}">
                                 <i class="fas ${isAvail ? 'fa-check-circle' : 'fa-clock'}"></i> ${isAvail ? 'Available in Library' : 'Currently Issued'}
                             </span>
-                            ${isAvail && state.user?.role === 'teacher' ? `<button onclick="prefillIssue('${b.barcode}')" class="text-xs font-bold text-[#800000] hover:underline">Select for Issue</button>` : ''}
+                            ${state.user?.role === 'teacher' ? `
+                                <div class="flex items-center gap-3">
+                                    ${isAvail ? `<button type="button" data-barcode="${safeBarcode}" onclick="prefillIssue(this.dataset.barcode)" class="text-xs font-bold text-[#800000] hover:underline">Select for Issue</button>` : ''}
+                                    <button type="button" data-barcode="${safeBarcode}" onclick="removeBook(this.dataset.barcode)" class="text-xs font-bold text-rose-600 hover:underline">Remove Book</button>
+                                </div>
+                            ` : ''}
                         </div>
                     </div>
                 `;
@@ -1135,6 +1147,27 @@
         function prefillIssue(barcode) {
             document.getElementById('issueBarcode').value = barcode;
             switchTab('issue-return');
+        }
+
+        async function removeBook(barcode) {
+            if (!state.user || state.user.role !== 'teacher') {
+                return showToast('Only authenticated staff can remove books!', 'error');
+            }
+            const bookIndex = state.books.findIndex(b => b.barcode === barcode);
+            if (bookIndex === -1) {
+                return showToast('Book not found in catalog!', 'error');
+            }
+            const book = state.books[bookIndex];
+            if (book.status !== 'available') {
+                return showToast('Cannot remove! This book is currently issued. Please return it first.', 'error');
+            }
+            const confirmed = confirm(`Are you sure you want to remove "${book.title}" (${book.barcode}) from the library catalog?`);
+            if (!confirmed) return;
+
+            state.books.splice(bookIndex, 1);
+            await saveState();
+            renderAll();
+            showToast(`Removed "${book.title}" from library catalog.`);
         }
 
         function toggleBorrowerFields() {
@@ -1290,7 +1323,6 @@
             const teacherActiveBody = document.getElementById('activeTeacherLoansTable');
             const auditBody = document.getElementById('auditTableBody');
 
-            // Month-wise filter for Recent Issued & Returned Log
             const selectedMonth = document.getElementById('logMonthFilter').value;
             const filteredLogs = selectedMonth
                 ? state.loans.filter(l => (l.issueDate || '').startsWith(selectedMonth) || (l.returnDate || '').startsWith(selectedMonth))
@@ -1318,7 +1350,6 @@
                 `;
             }).join('') || `<tr><td colspan="6" class="p-4 text-center text-slate-400">No issued or returned records for the selected month.</td></tr>`;
 
-            // Separate Active Student Loans & Active Teacher Loans
             const activeStudentLoans = state.loans.filter(l => !l.returned && (l.borrowerRole || 'student') === 'student');
             const activeTeacherLoans = state.loans.filter(l => !l.returned && l.borrowerRole === 'teacher');
 
@@ -1358,7 +1389,6 @@
                 </tr>
             `).join('') || `<tr><td colspan="5" class="p-4 text-center text-slate-400">No active teacher loans.</td></tr>`;
 
-            // Full Stock Audit Table
             auditBody.innerHTML = state.books.map(b => `
                 <tr>
                     <td class="p-3 font-mono">${b.barcode}</td>
@@ -1376,12 +1406,10 @@
             const tbody = document.getElementById('pendingMonthTableBody');
             const summary = document.getElementById('pendingMonthSummary');
 
-            // Last date of selected month (YYYY-MM-DD)
             const [yearStr, monStr] = monthVal.split('-');
             const lastDayObj = new Date(Number(yearStr), Number(monStr), 0);
             const monthEndStr = lastDayObj.toISOString().split('T')[0];
 
-            // Books issued on or before month-end that are still NOT returned (or were returned after month-end)
             const unreturnedAtMonthEnd = state.loans.filter(l => {
                 const issuedOnOrBefore = (l.issueDate || '') <= monthEndStr;
                 const notReturnedByMonthEnd = !l.returned || (l.returnDate && l.returnDate > monthEndStr);
